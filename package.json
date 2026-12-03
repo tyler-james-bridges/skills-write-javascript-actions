@@ -9,12 +9,13 @@
     "node": ">=24"
   },
   "scripts": {
-    "build": "ncc build src/main.js -o dist"
+    "build": "ncc build src/main.js -o dist",
+    "test": "node --test tests/*.test.js"
   },
   "dependencies": {
-    "@actions/core": "3.0.1",
-    "@vercel/ncc": "0.45.0",
-    "request": "2.88.2",
-    "request-promise": "4.2.6"
+    "@actions/core": "3.0.1"
+  },
+  "devDependencies": {
+    "@vercel/ncc": "0.45.0"
   }
 }
