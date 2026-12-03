@@ -1,0 +1,17 @@
+{
+  "name": "skills-write-javascript-actions",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Fetch a dad joke and expose it as a GitHub Actions output.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=24"
+  },
+  "dependencies": {
+    "@actions/core": "3.0.1",
+    "@vercel/ncc": "0.45.0",
+    "request": "2.88.2",
+    "request-promise": "4.2.6"
+  }
+}
