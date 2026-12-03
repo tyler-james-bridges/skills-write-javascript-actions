@@ -1,22 +1,19 @@
-import request from "request-promise";
-
-const options = {
-  method: "GET",
-  uri: "https://icanhazdadjoke.com/",
-  headers: {
-    Accept: "application/json",
-    "User-Agent": "Writing JavaScript action GitHub Skills exercise.",
-  },
-  json: true,
-  timeout: 15000,
-};
-
 async function getJoke() {
-  const res = await request(options);
-  if (typeof res?.joke !== "string" || res.joke.trim().length === 0) {
+  const response = await fetch("https://icanhazdadjoke.com/", {
+    headers: {
+      Accept: "application/json",
+      "User-Agent": "Writing JavaScript action GitHub Skills exercise.",
+    },
+    signal: AbortSignal.timeout(15000),
+  });
+  if (!response.ok) {
+    throw new Error(`The joke API returned HTTP ${response.status}.`);
+  }
+  const result = await response.json();
+  if (typeof result?.joke !== "string" || result.joke.trim().length === 0) {
     throw new Error("The joke API did not return a nonempty joke.");
   }
-  return res.joke;
+  return result.joke;
 }
 
 export default getJoke;
